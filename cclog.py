@@ -1,33 +1,33 @@
 import sys
 
-if len(sys.argv) <= 1:
-    sys.exit("Usage: python3 cclog.py <add> <exercise> <reps>")
+length = len(sys.argv) 
+
+try:
+    command = sys.argv[1]
+    if command not in ["last", "add"]:
+        sys.exit(f"unknown command: {sys.argv[1]}")
+
+except IndexError: 
+    sys.exit("usage: python3 cclog.py <add/last> <exercise> <reps>") 
+
+if command == "add" and (length == 2 or length == 3):
+    sys.exit("usage: python3 cclog.py <add/last> <exercise> <reps>")
 
 
-command = sys.argv[1]
-if command not in ["add", "last"]:
-    sys.exit(f"Unknown command: {command}")
+exercise = sys.argv[2]
 
+reps = sys.argv[3:]
 
 try: 
-    exercise = sys.argv[2]
-except IndexError:
-    print("Usage: python3 cclog.py <add> <exercise> <reps>")
-else: 
-    
-    try: 
-        rest = sys.argv[3:]
-    except IndexError: 
-        print("Usage: python3 cclog.py <add> <exercise> <reps>")
-    else:
-        
-        try: 
-            reps = [int(x) for x in sys.argv[3:]]
-        except ValueError: 
-            print("Reps must be numbers")
-        else:
+    a = [int(x) for x in reps]
+except ValueError: 
+    sys.exit("reps must be numbers") 
 
-            match command: 
+if command == "add": 
+    print(f'Saved: {exercise} {" / ".join(reps)}')
 
-                case "add":
-                    print(f'Saved: {exercise} {" / ".join(sys.argv[3:])}')
+
+
+
+
+
