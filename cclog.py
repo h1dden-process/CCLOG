@@ -1,7 +1,5 @@
 import sys
 
-length = len(sys.argv) 
-
 try:
     command = sys.argv[1]
     if command not in ["last", "add"]:
@@ -26,9 +24,8 @@ try:
     reps_numbers = [int(x) for x in reps_text]
 except ValueError: 
     sys.exit("reps must be numbers") 
-
-if command == "add": 
-    print(f'Saved: {exercise} {" / ".join(reps_text)}')
+ 
+ print(f'Saved: {exercise} {" / ".join(reps_text)}')
 
 
 
