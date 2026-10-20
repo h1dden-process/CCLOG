@@ -14,21 +14,21 @@ if command == "last":
     sys.exit(0)
 
 
-if command == "add" and (length <= 3):
+if len(sys.argv) <= 3:
     sys.exit("usage: python3 cclog.py <add/last> <exercise> <reps>")
 
 
 exercise = sys.argv[2]
 
-reps = sys.argv[3:]
+reps_text = sys.argv[3:]
 
 try: 
-    reps = [int(x) for x in reps]
+    reps_numbers = [int(x) for x in reps_text]
 except ValueError: 
     sys.exit("reps must be numbers") 
 
 if command == "add": 
-    print(f'Saved: {exercise} {" / ".join(sys.argv[3:])}')
+    print(f'Saved: {exercise} {" / ".join(reps_text)}')
 
 
 
