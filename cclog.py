@@ -25,7 +25,7 @@ try:
 except ValueError: 
     sys.exit("reps must be numbers") 
  
- print(f'Saved: {exercise} {" / ".join(reps_text)}')
+print(f'Saved: {exercise} {" / ".join(reps_text)}')
 
 
 
