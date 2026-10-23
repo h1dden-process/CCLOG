@@ -11,7 +11,7 @@ def main ():
             sys.exit(f"unknown command: {sys.argv[1]}")
 
     except IndexError: 
-        sys.exit("usage: python3 cclog.py <add/last> <step X (1 <= X <= 10)> <exercise> <reps>") 
+        sys.exit("usage: python3 cclog.py <add/last> <exercise> <step X (1 <= X <= 10)> <reps>") 
  
     headers = ["date", "move", "step", "reps"]
 
@@ -26,22 +26,24 @@ def main ():
                     recent_sessions[row["move"]] = row
 
                 for move in recent_sessions: 
-                    print(move, f"{recent_sessions[move]["step"]}:", recent_sessions[move]["reps"].replace(" ", " / "))
+                    print(move, f'step {recent_sessions[move]["step"]}:', recent_sessions[move]["reps"].replace(" ", " / "))
 
                 sys.exit(0)
         except FileNotFoundError: 
             sys.exit("no sessions yet")
             
-    if len(sys.argv) <= 4:
-        sys.exit("usage: python3 cclog.py <add/last> <step X (1 <= X <= 10)> <exercise> <reps>")
-    
-    if "step" not in sys.argv:
-        sys.exit("step is missing")
+    if len(sys.argv) <= 5:
+        sys.exit("usage: python3 cclog.py <add/last> <exercise> <step X (1 <= X <= 10)> <reps>")
 
     exercise = sys.argv[2]
-    step = sys.argv[3:5]
+    
+    if sys.argv[3] != "step":
+        sys.exit("step missing")
+    
+    step = sys.argv[4]
+    
     try: 
-        if not (1 <= int(step[1]) <= 10):
+        if not (1 <= int(step)  <= 10):
             sys.exit("step must be between 1 and 10") 
         
     except ValueError:
@@ -56,15 +58,12 @@ def main ():
         sys.exit("reps must be numbers")
 
 
-    step_text = " ".join(step)
-
-
     with open("sessions.csv", "a") as f:
 
         writer = csv.DictWriter(f, fieldnames = headers)
-        writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": step_text})
+        writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": step})
 
-    print(f'Saved: {exercise} {step_text}, {" / ".join(reps_text)}')
+    print(f'Saved: {exercise} step {step}, {" / ".join(reps_text)}')
 
 
 
