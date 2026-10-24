@@ -26,7 +26,20 @@ def main ():
                     recent_sessions[row["move"]] = row
 
                 for move in recent_sessions: 
-                    print(move, f'step {recent_sessions[move]["step"]}:', recent_sessions[move]["reps"].replace(" ", " / "))
+                    print("-----")
+                    step = recent_sessions[move]["step"]
+                    reps = recent_sessions[move]["reps"]
+                    print(move, f'step {step}:', reps.replace(" ", " / "))
+                    if not is_progression(move, step, reps):
+                        continue
+
+                    if step == "10":
+                        print("elite")
+                        continue
+
+                    print(f'move to step {int(step) + 1}')
+                    continue
+                        
 
                 sys.exit(0)
         except FileNotFoundError: 
@@ -66,7 +79,100 @@ def main ():
     print(f'Saved: {exercise} step {step}, {" / ".join(reps_text)}')
 
 
+def is_progression(move, step, reps):
+    
+    
+    ladder = {
+        
+        "pullups": {
+            "1": "40 40 40",
+            "2": "30 30 30",
+            "3": "20 20 20",
+            "4": "15 15",
+            "5": "10 10", 
+            "6": "10 10", 
+            "7": "9 9",
+            "8": "8 8", 
+            "9": "7 7",
+            "10": "6 6"
+        },
 
+        "legraises": {
+            "1": "40 40 40",
+            "2": "35 35 35",
+            "3": "30 30 30",
+            "4": "25 25 25",
+            "5": "20 20",
+            "6": "15 15",
+            "7": "15 15", 
+            "8": "15 15",
+            "9": "15 15", 
+            "10": "30 30"
+        },
+
+        "bridges": {
+            "1": "50 50 50",
+            "2": "40 40 40",
+            "3": "30 30 30",
+            "4": "25 25", 
+            "5": "20 20", 
+            "6": "15 15", 
+            "7": "10 10", 
+            "8": "8 8",
+            "9": "6 6", 
+            "10": "10 10"
+        },
+
+        "squats": {
+            "1": "50 50 50",
+            "2": "40 40 40",
+            "3": "30 30 30", 
+            "4": "50 50", 
+            "5": "30 30",
+            "6": "20 20", 
+            "7": "20 20", 
+            "8": "20 20",
+            "9": "20 20",
+            "10": "50 50"
+        },
+
+        "handstand": {
+            "1": "120",
+            "2": "60", 
+            "3": "120", 
+            "4": "20 20", 
+            "5": "15 15", 
+            "6": "12 12",
+            "7": "10 10",
+            "8": "8 8",
+            "9": "6 6",
+            "10": "5"
+        },
+
+        "pushups": {
+            "1": "50 50 50",
+            "2": "40 40 40", 
+            "3": "30 30 30", 
+            "4": "25 25", 
+            "5": "20 20", 
+            "6": "20 20", 
+            "7": "20 20", 
+            "8": "20 20", 
+            "9": "20 20",
+            "10": "100"
+        }
+
+
+
+
+    }
+
+    if move not in ladder: 
+        return False
+    
+    progression_state = (reps == ladder[move][step])
+
+    return progression_state
 
 main()
 
