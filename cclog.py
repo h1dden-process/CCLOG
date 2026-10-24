@@ -170,7 +170,7 @@ def is_progression(move, step, reps):
     if move not in ladder: 
         return False
     
-    progression_state = (reps == ladder[move][step])
+    progression_state = (reps >= ladder[move][step])
 
     return progression_state
 
