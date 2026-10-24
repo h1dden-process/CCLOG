@@ -30,15 +30,15 @@ def main ():
                     step = recent_sessions[move]["step"]
                     reps = recent_sessions[move]["reps"]
                     print(move, f'step {step}:', reps.replace(" ", " / "))
-                    if not is_progression(move, step, reps):
+                    prog, val = is_progression(move, step, reps)
+                    if not prog:
                         continue
 
                     if step == "10":
                         print("elite")
                         continue
 
-                    print(f'move to step {int(step) + 1}')
-                    continue
+                    print(f'{val} met, move to step {int(step) + 1}')
                         
 
                 sys.exit(0)
@@ -56,7 +56,7 @@ def main ():
     step = sys.argv[4]
     
     try: 
-        if not (1 <= int(step)  <= 10):
+        if not (1 <= int(step) <= 10):
             sys.exit("step must be between 1 and 10") 
         
     except ValueError:
@@ -74,7 +74,7 @@ def main ():
     with open("sessions.csv", "a") as f:
 
         writer = csv.DictWriter(f, fieldnames = headers)
-        writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": step})
+        writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": str(int(step))})
 
     print(f'Saved: {exercise} step {step}, {" / ".join(reps_text)}')
 
@@ -168,19 +168,19 @@ def is_progression(move, step, reps):
     }
 
     if move not in ladder: 
-        return False
+        return (False, None)
     
     reps = [int(x) for x in reps.split(" ")]
     ladder_standard = [int(x) for x in ladder[move][step].split(" ")]
         
     for x in reps:
         if x < ladder_standard[0]: 
-            return False
+            return (False, None)
 
     if len(reps) >= len(ladder_standard):
-        return True
+        return (True, f"({len(ladder_standard)}x{ladder_standard[0]})") 
 
-    return False
+    return (False, None)
 
 main()
 
