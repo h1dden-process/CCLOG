@@ -177,8 +177,10 @@ def is_progression(move, step, reps):
         if x < ladder_standard[0]: 
             return False
 
-    if len(reps) == len(ladder_standard):
+    if len(reps) >= len(ladder_standard):
         return True
+
+    return False
 
 main()
 
