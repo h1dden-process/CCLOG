@@ -57,7 +57,9 @@ def main ():
     
     try: 
         if not (1 <= int(step) <= 10):
-            sys.exit("step must be between 1 and 10") 
+            sys.exit("step must be between 1 and 10")
+
+        step = str(int(step))
         
     except ValueError:
         sys.exit("step must be a number")
@@ -74,7 +76,7 @@ def main ():
     with open("sessions.csv", "a") as f:
 
         writer = csv.DictWriter(f, fieldnames = headers)
-        writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": str(int(step))})
+        writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": step})
 
     print(f'Saved: {exercise} step {step}, {" / ".join(reps_text)}')
 
@@ -178,7 +180,13 @@ def is_progression(move, step, reps):
             return (False, None)
 
     if len(reps) >= len(ladder_standard):
-        return (True, f"({len(ladder_standard)}x{ladder_standard[0]})") 
+
+        if move == "handstand" and ("1" <= step <= "3"):
+
+            return (True, f"({len(ladder_standard)}x{ladder_standard[0]}s)")
+        else:
+            
+            return (True, f"({len(ladder_standard)}x{ladder_standard[0]})")
 
     return (False, None)
 
