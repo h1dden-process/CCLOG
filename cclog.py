@@ -181,7 +181,7 @@ def is_progression(move, step, reps):
 
     if len(reps) >= len(ladder_standard):
 
-        if move == "handstand" and ("1" <= step <= "3"):
+        if move == "handstand" and (1 <= int(step) <= 3):
 
             return (True, f"({len(ladder_standard)}x{ladder_standard[0]}s)")
         else:
