@@ -171,13 +171,14 @@ def is_progression(move, step, reps):
         return False
     
     reps = [int(x) for x in reps.split(" ")]
-    ladder_standard = [int(x) for x in ladder[move][step].split(" ")][0]
+    ladder_standard = [int(x) for x in ladder[move][step].split(" ")]
         
     for x in reps:
-        if x < ladder_standard: 
+        if x < ladder_standard[0]: 
             return False
 
-    return True
+    if len(reps) == len(ladder_standard):
+        return True
 
 main()
 
