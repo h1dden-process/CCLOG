@@ -1,10 +1,11 @@
+import sys
+import csv
+import datetime
+
+
+exercises = ["pullups", "legraises", "bridges", "squats", "handstand", "pushups"]
+
 def main ():
-
-    import sys
-    import csv
-    import datetime
-
-
     try:
         command = sys.argv[1]
         if command not in ["last", "add"]:
@@ -48,7 +49,12 @@ def main ():
     if len(sys.argv) <= 5:
         sys.exit("usage: python3 cclog.py <add/last> <exercise> <step X (1 <= X <= 10)> <reps>")
 
-    exercise = sys.argv[2]
+    exercise = sys.argv[2].replace("-", "").replace("_", "").lower()
+
+    if exercise not in exercises: 
+        sys.exit("exercise must be one of - 'handstand', 'pushups', 'pullups', 'bridges', 'legraises', 'squats'")
+
+
     
     if sys.argv[3] != "step":
         sys.exit("step missing")
