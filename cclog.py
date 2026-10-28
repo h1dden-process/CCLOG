@@ -4,28 +4,25 @@ import datetime
 import pathlib
 
 
-exercises = ["pullups", "legraises", "bridges", "squats", "handstand", "pushups"]
+moves = ["pullups", "legraises", "bridges", "squats", "handstand", "pushups"]
 
 def main ():
 
+    filepath = f"{pathlib.Path(__file__).parent}/sessions.csv"
 
-    filepath = __file__
-    folder = pathlib.Path(filepath).parent
-
-    print(folder)
     try:
         command = sys.argv[1]
         if command not in ["last", "add"]:
             sys.exit(f"unknown command: {sys.argv[1]}")
 
     except IndexError: 
-        sys.exit("usage: python3 cclog.py <add/last> <exercise> <step X (1 <= X <= 10)> <reps>") 
+        sys.exit("usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>") 
  
     headers = ["date", "move", "step", "reps"]
 
     if command == "last":
         try: 
-            with open(f"{folder}/sessions.csv", "r") as f: 
+            with open(filepath, "r") as f: 
 
                 reader = csv.DictReader(f, fieldnames=headers)
                 recent_sessions = {}
@@ -54,12 +51,12 @@ def main ():
             sys.exit("no sessions yet")
             
     if len(sys.argv) <= 5:
-        sys.exit("usage: python3 cclog.py <add/last> <exercise> <step X (1 <= X <= 10)> <reps>")
+        sys.exit("usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>")
 
-    exercise = sys.argv[2].replace("-", "").replace("_", "").lower()
+    move = sys.argv[2].replace("-", "").replace("_", "").lower()
 
-    if exercise not in exercises: 
-        sys.exit("exercise must be one of - 'handstand', 'pushups', 'pullups', 'bridges', 'legraises', 'squats'")
+    if move not in move: 
+        sys.exit(f"move must be one of the following: {" / ".join(moves)}")
 
 
     
@@ -86,12 +83,12 @@ def main ():
         sys.exit("reps must be numbers")
 
 
-    with open(f"{folder}/sessions.csv", "a") as f:
+    with open(filepath, "a") as f:
 
         writer = csv.DictWriter(f, fieldnames = headers)
-        writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": step})
+        writer.writerow({"date": datetime.date.today(), "move": move, "reps": " ".join(reps_text), "step": step})
 
-    print(f'Saved: {exercise} step {step}, {" / ".join(reps_text)}')
+    print(f'Saved: {move} step {step}, {" / ".join(reps_text)}')
 
 
 def is_progression(move, step, reps):
