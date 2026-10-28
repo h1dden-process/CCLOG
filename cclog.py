@@ -1,11 +1,18 @@
 import sys
 import csv
 import datetime
+import pathlib
 
 
 exercises = ["pullups", "legraises", "bridges", "squats", "handstand", "pushups"]
 
 def main ():
+
+
+    filepath = __file__
+    folder = pathlib.Path(filepath).parent
+
+    print(folder)
     try:
         command = sys.argv[1]
         if command not in ["last", "add"]:
@@ -18,7 +25,7 @@ def main ():
 
     if command == "last":
         try: 
-            with open("sessions.csv", "r") as f: 
+            with open(f"{folder}/sessions.csv", "r") as f: 
 
                 reader = csv.DictReader(f, fieldnames=headers)
                 recent_sessions = {}
@@ -79,7 +86,7 @@ def main ():
         sys.exit("reps must be numbers")
 
 
-    with open("sessions.csv", "a") as f:
+    with open(f"{folder}/sessions.csv", "a") as f:
 
         writer = csv.DictWriter(f, fieldnames = headers)
         writer.writerow({"date": datetime.date.today(), "move": exercise, "reps": " ".join(reps_text), "step": step})
