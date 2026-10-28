@@ -55,8 +55,8 @@ def main ():
 
     move = sys.argv[2].replace("-", "").replace("_", "").lower()
 
-    if move not in move: 
-        sys.exit(f"move must be one of the following: {" / ".join(moves)}")
+    if move not in moves: 
+        sys.exit(f'move must be one of the following: {" / ".join(moves)}')
 
 
     
