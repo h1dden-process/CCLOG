@@ -6,7 +6,7 @@ import pathlib
 
 moves = ["pullups", "legraises", "bridges", "squats", "handstand", "pushups"]
 
-def main ():
+def main():
 
     filepath = f"{pathlib.Path(__file__).parent}/sessions.csv"
 
