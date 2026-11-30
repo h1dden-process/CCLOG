@@ -1,6 +1,73 @@
-from last import last
+from last import last, is_progression
 from constants import headers
-import csv
+
+
+def test_handstand_step_1_3_timed_holds():
+
+    result = is_progression("handstand", "1", "120")
+    
+    expected_output = (True, "(1x120s)")
+
+    assert result == expected_output
+
+def test_handstand_beyond_step_3_no_seconds():
+    
+    result = is_progression("handstand", "4", "20 20")
+
+    expected_output = (True, "(2x20)")
+
+    assert result == expected_output 
+
+def test_unknown_move():
+
+    result = is_progression("burpees", "6", "10 10")
+
+    expected_output = (False, None)
+    
+    assert result == expected_output 
+
+def test_more_reps_still_moves_up():
+
+    result = is_progression("pullups", "6", "12 11")
+    
+    expected_output = (True, "(2x10)")
+
+    assert result == expected_output
+
+def test_extra_set_still_moves_up():
+
+    result = is_progression("pullups", "6", "10 10 10")
+
+    expected_output = (True, "(2x10)")
+    
+    assert result == expected_output
+
+
+
+def test_too_few_sets_doesnt_meet_standard():
+
+    result = is_progression("pullups", "6", "10")
+
+    expected_output = (False, None)
+
+    assert result == expected_output 
+
+def test_at_standard_moves_up():
+
+    result = is_progression("pullups", "6", "10 10")
+
+    expected_output = (True, "(2x10)")
+
+    assert result == expected_output 
+
+
+def test_progression_standard_not_met_one_rep_under(): 
+
+    result = is_progression("pullups", "6", "10 9")
+    
+    expected_output = (False, None)
+    
+    assert result == expected_output
 
 def test_no_sessions(capfd):
 
@@ -10,15 +77,15 @@ def test_no_sessions(capfd):
         
         last(filename, headers)
        
-        expected_output, err = capfd.readouterr()
+        result, err = capfd.readouterr()
 
-        assert expected_output.strip() == "no sessions logged yet"
+        assert result.strip() == "no sessions logged yet"
 
 def test_no_sessions_file(capfd):
 
     filename = 'dummy.csv'
     last(filename, headers)
 
-    expected_output, err = capfd.readouterr()
+    result, err = capfd.readouterr()
 
-    assert expected_output.strip() == "file not found"
+    assert result.strip() == "file not found"
