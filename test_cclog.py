@@ -109,4 +109,4 @@ def test_invalid_move(capfd):
 
     result = add(filename, mock_list)
 
-    assert result == f"move must be one of the following: {" / ".join(moves)}"
+    assert result == f'move must be one of the following: {" / ".join(moves)}'
