@@ -91,7 +91,7 @@ def test_no_sessions_file(capfd):
 
     assert result.strip() == "file not found"
 
-def test_fewer_than_five_arguments():
+def test_fewer_than_four_arguments():
 
     filename = 'dummy.csv'
 
