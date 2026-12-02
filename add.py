@@ -5,24 +5,27 @@ from constants import headers, moves
 
 def add(filepath):        
     if len(sys.argv) <= 5:
-        sys.exit("usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>")
+        print("usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>")
+        return
 
     move = sys.argv[2].replace("-", "").replace("_", "").lower()
 
     if move not in moves: 
-        sys.exit(f'move must be one of the following: {" / ".join(moves)}')
+        print("move must be one of the following: {" / ".join(moves)}")
+        return
 
 
     
     if sys.argv[3] != "step":
-        sys.exit("step missing")
+        print("step missing")
+        return
     
     step = sys.argv[4]
     
     try: 
         if not (1 <= int(step) <= 10):
-            sys.exit("step must be between 1 and 10")
-
+            print("step must be between 1 and 10")
+            return
         step = str(int(step))
         
     except ValueError:
@@ -31,10 +34,9 @@ def add(filepath):
     reps_text = sys.argv[5:]
 
 
-    try: 
-        reps_numbers = [int(x) for x in reps_text]
-    except ValueError: 
-        sys.exit("reps must be numbers")
+    if not all(x.isdigit() for x in reps_text):
+        print("reps must be numbers")
+        return
 
 
     with open(filepath, "a") as f:

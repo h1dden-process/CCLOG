@@ -1,4 +1,5 @@
 from last import last, is_progression
+from add import add
 from constants import headers
 
 
@@ -89,3 +90,12 @@ def test_no_sessions_file(capfd):
     result, err = capfd.readouterr()
 
     assert result.strip() == "file not found"
+
+def test_fewer_than_five_arguments(capfd):
+
+    filename = 'dummy.csv'
+    add(filename)
+
+    result, err = capfd.readouterr()
+
+    assert result.strip() == "usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>"
