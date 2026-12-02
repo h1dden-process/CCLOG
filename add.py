@@ -1,4 +1,3 @@
-import sys
 import csv
 import datetime
 from constants import headers, moves

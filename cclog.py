@@ -1,6 +1,6 @@
 import sys
 import pathlib
-from constants import headers, moves
+from constants import headers
 from last import last
 from add import add
 
