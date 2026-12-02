@@ -3,24 +3,24 @@ import csv
 import datetime
 from constants import headers, moves
 
-def add(filepath):        
-    if len(sys.argv) <= 5:
+def add(filepath, command_arguments):        
+    if len(command_arguments) <= 3:
         print("usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>")
         return
 
-    move = sys.argv[2].replace("-", "").replace("_", "").lower()
+    move = command_arguments[0].replace("-", "").replace("_", "").lower()
 
     if move not in moves: 
-        print("move must be one of the following: {" / ".join(moves)}")
+        print(f"move must be one of the following: {" / ".join(moves)}")
         return
 
 
     
-    if sys.argv[3] != "step":
+    if command_arguments[1] != "step":
         print("step missing")
         return
     
-    step = sys.argv[4]
+    step = command_arguments[2]
     
     try: 
         if not (1 <= int(step) <= 10):
@@ -31,7 +31,7 @@ def add(filepath):
     except ValueError:
         sys.exit("step must be a number")
 
-    reps_text = sys.argv[5:]
+    reps_text = command_arguments[3:]
 
 
     if not all(x.isdigit() for x in reps_text):

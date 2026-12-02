@@ -15,6 +15,7 @@ def main():
 
     try:
         command = sys.argv[1]
+        command_arguments = sys.argv[2:]
         if command not in ["last", "add"]:
             sys.exit(f"unknown command: {sys.argv[1]}")
 
@@ -26,7 +27,7 @@ def main():
         last(filepath, headers)
         return
     else: 
-        result = add(filepath)
+        result = add(filepath, command_arguments)
         print(result)
 
     

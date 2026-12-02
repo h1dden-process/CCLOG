@@ -1,6 +1,6 @@
 from last import last, is_progression
 from add import add
-from constants import headers
+from constants import headers, moves
 
 
 def test_handstand_step_1_3_timed_holds():
@@ -94,8 +94,23 @@ def test_no_sessions_file(capfd):
 def test_fewer_than_five_arguments(capfd):
 
     filename = 'dummy.csv'
-    add(filename)
+
+    mock_list = ["pullups"]
+    
+    add(filename, mock_list)
 
     result, err = capfd.readouterr()
 
     assert result.strip() == "usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>"
+
+def test_invalid_move(capfd):
+
+    filename = 'dummy.csv'
+
+    mock_list = ["pulups", "step", "1", "10"]
+
+    add(filename, mock_list)
+
+    result, err = capfd.readouterr()
+
+    assert result.strip() == f"move must be one of the following: {" / ".join(moves)}"
