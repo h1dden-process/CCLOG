@@ -30,7 +30,7 @@ def add(filepath, command_arguments):
 
 
     if not all(x.isdigit() for x in reps_text):
-        return "reps must be number"
+        return "reps must be numbers"
 
     with open(filepath, "a") as f:
 
