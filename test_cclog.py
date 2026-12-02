@@ -106,3 +106,34 @@ def test_invalid_move():
     result = add(filename, mock_list)
 
     assert result == f'move must be one of the following: {" / ".join(moves)}'
+
+def test_successful_add():
+    
+    filename = "dummy.csv"
+
+    mock_list = ["pullups", "step", "1", "10"]
+
+    result = add(filename, mock_list) 
+
+    assert result == f'Saved: pullups step 1, {" / ".join(["10"])}'
+
+
+def test_invalid_step():
+
+    filename = "dummy.csv"
+
+    mock_list = ["pullups", "step", "a", "10"]
+
+    result = add(filename, mock_list)
+
+    assert result == "step must be a number" 
+
+def test_invalid_reps():
+
+    filename = "dummy.csv" 
+    
+    mock_list = ["pullups", "step", "1", "a"]
+
+    result = add(filename, mock_list)
+
+    assert result == "reps must be numbers"
