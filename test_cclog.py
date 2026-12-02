@@ -70,26 +70,22 @@ def test_progression_standard_not_met_one_rep_under():
     
     assert result == expected_output
 
-def test_no_sessions(capfd):
+def test_no_sessions():
 
     filename = 'empty_session.csv'
 
     with open(filename, 'w') as f:
         
-        last(filename, headers)
-       
-        result, err = capfd.readouterr()
+        result = last(filename, headers)
 
-        assert result.strip() == "no sessions logged yet"
+        assert result == "no sessions logged yet"
 
 def test_no_sessions_file(capfd):
 
     filename = 'dummy.csv'
-    last(filename, headers)
+    result = last(filename, headers)
 
-    result, err = capfd.readouterr()
-
-    assert result.strip() == "file not found"
+    assert result == "file not found"
 
 def test_fewer_than_four_arguments():
 

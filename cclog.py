@@ -22,7 +22,7 @@ def main():
  
 
     if command == "last":
-        last(filepath, headers)
+        print(last(filepath, headers))
         return
     else: 
         result = add(filepath, command_arguments)
