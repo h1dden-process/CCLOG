@@ -80,7 +80,7 @@ def test_no_sessions():
 
         assert result == "no sessions logged yet"
 
-def test_no_sessions_file(capfd):
+def test_no_sessions_file():
 
     filename = 'dummy.csv'
     result = last(filename, headers)
