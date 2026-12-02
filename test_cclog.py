@@ -91,17 +91,15 @@ def test_no_sessions_file(capfd):
 
     assert result.strip() == "file not found"
 
-def test_fewer_than_five_arguments(capfd):
+def test_fewer_than_five_arguments():
 
     filename = 'dummy.csv'
 
     mock_list = ["pullups"]
     
-    add(filename, mock_list)
+    result = add(filename, mock_list)
 
-    result, err = capfd.readouterr()
-
-    assert result.strip() == "usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>"
+    assert result == "usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>"
 
 def test_invalid_move(capfd):
 
@@ -109,8 +107,6 @@ def test_invalid_move(capfd):
 
     mock_list = ["pulups", "step", "1", "10"]
 
-    add(filename, mock_list)
+    result = add(filename, mock_list)
 
-    result, err = capfd.readouterr()
-
-    assert result.strip() == f"move must be one of the following: {" / ".join(moves)}"
+    assert result == f"move must be one of the following: {" / ".join(moves)}"
