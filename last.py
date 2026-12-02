@@ -126,24 +126,24 @@ def last(filepath, headers):
             
             else:
 
-                output = ""
+                output = []
 
                 for move in recent_sessions: 
-                    output += "-----"
+                    output.append("-----")
                     step = recent_sessions[move]["step"]
                     reps = recent_sessions[move]["reps"]
-                    output += f'\n{move} step {step}: {reps.replace(" ", " / ")}'
+                    output.append(f'{move} step {step}: {reps.replace(" ", " / ")}')
                     prog, val = is_progression(move, step, reps)
                     if not prog:
                         continue
 
                     if step == "10":
-                        output += "\nelite"
+                        output.append("elite")
                         continue
 
-                    output += f'\n{val} met, move to step {int(step) + 1}'
+                    output.append(f'{val} met, move to step {int(step) + 1}')
                         
-                return output
+                return "\n".join(output)
 
     except FileNotFoundError: 
         return "file not found"
