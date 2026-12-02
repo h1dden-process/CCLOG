@@ -1,6 +1,4 @@
 import sys
-import csv
-import datetime
 import pathlib
 from constants import headers, moves
 from last import last
