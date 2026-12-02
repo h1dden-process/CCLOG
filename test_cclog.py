@@ -101,7 +101,7 @@ def test_fewer_than_four_arguments():
 
     assert result == "usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>"
 
-def test_invalid_move(capfd):
+def test_invalid_move():
 
     filename = 'dummy.csv'
 
