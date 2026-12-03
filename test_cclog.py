@@ -1,3 +1,4 @@
+import datetime
 from last import last, is_progression
 from add import add
 from constants import headers, moves
@@ -70,9 +71,9 @@ def test_progression_standard_not_met_one_rep_under():
     
     assert result == expected_output
 
-def test_no_sessions():
+def test_no_sessions(tmp_path):
 
-    filename = 'empty_session.csv'
+    filename = tmp_path / 'empty_session.csv'
 
     with open(filename, 'w') as f:
         
@@ -80,16 +81,16 @@ def test_no_sessions():
 
         assert result == "no sessions logged yet"
 
-def test_no_sessions_file():
+def test_no_sessions_file(tmp_path):
 
-    filename = 'dummy.csv'
+    filename = tmp_path / 'dummy.csv'
     result = last(filename, headers)
 
     assert result == "file not found"
 
-def test_fewer_than_four_arguments():
+def test_fewer_than_four_arguments(tmp_path):
 
-    filename = 'dummy.csv'
+    filename = tmp_path / 'dummy.csv'
 
     mock_list = ["pullups"]
     
@@ -97,9 +98,9 @@ def test_fewer_than_four_arguments():
 
     assert result == "usage: python3 cclog.py <add/last> <move> <step X (1 <= X <= 10)> <reps>"
 
-def test_invalid_move():
+def test_invalid_move(tmp_path):
 
-    filename = 'dummy.csv'
+    filename = tmp_path / 'dummy.csv'
 
     mock_list = ["pulups", "step", "1", "10"]
 
@@ -107,20 +108,27 @@ def test_invalid_move():
 
     assert result == f'move must be one of the following: {" / ".join(moves)}'
 
-def test_successful_add():
+def test_successful_add(tmp_path):
     
-    filename = "dummy.csv"
+    filename = tmp_path / "dummy.csv"
 
     mock_list = ["pullups", "step", "1", "10"]
 
-    result = add(filename, mock_list) 
+    add(filename, mock_list) 
+        
+    date_t = datetime.date.today()
 
-    assert result == f'Saved: pullups step 1, {" / ".join(["10"])}'
+
+    with open(filename, "r") as f:
+
+        content = f.read()
+
+        assert content.strip() == f'{date_t},pullups,1,10' 
 
 
-def test_invalid_step():
+def test_invalid_step(tmp_path):
 
-    filename = "dummy.csv"
+    filename = tmp_path / "dummy.csv"
 
     mock_list = ["pullups", "step", "a", "10"]
 
@@ -128,12 +136,33 @@ def test_invalid_step():
 
     assert result == "step must be a number" 
 
-def test_invalid_reps():
+def test_invalid_reps(tmp_path):
 
-    filename = "dummy.csv" 
+    filename = tmp_path / "dummy.csv" 
     
     mock_list = ["pullups", "step", "1", "a"]
 
     result = add(filename, mock_list)
 
     assert result == "reps must be numbers"
+
+
+def test_step_missing(tmp_path):
+
+    filename = tmp_path / "dummy.csv" 
+
+    mock_list = ["pullups", "1", "10", "10"]
+
+    result = add(filename, mock_list) 
+
+    assert result == "step missing"
+
+def test_step_out_of_range(tmp_path):
+
+    filename = tmp_path / "dummy.csv" 
+
+    mock_list = ["pullups", "step", "100", "10", "10"]
+
+    result = add(filename, mock_list)
+
+    assert result == "step must be between 1 and 10"
