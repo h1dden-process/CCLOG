@@ -3,3 +3,4 @@ sessions.csv
 __pycache__/
 .pytest_cache/
 empty_session.csv
+dummy.csv
