@@ -1,11 +1,12 @@
 from constants import ladder, moves
 from last import is_progression
 
-from hypothesis import given, assume, strategies as st
+from hypothesis import given, settings, assume, strategies as st
 
-# for any move, any step and any reps below that step's standard, is_progression never says to move up
+# for any move, any number of sets and any reps below that step's standard, is_progression never says to move up
 
 
+@settings(max_examples=500)
 @given(st.sampled_from(moves), st.integers(min_value=1, max_value=10).map(str))
 def test_fewer_sets_than_standard_always_never_moves_up(move, step):
     
@@ -18,17 +19,18 @@ def test_fewer_sets_than_standard_always_never_moves_up(move, step):
 
     assert is_progression(move, step, fewer_reps) == (False, None)
 
-
+@settings(max_examples=500)
 @given(st.sampled_from(moves), st.integers(min_value=1, max_value=10).map(str), st.data())
-def test_short_reps(move, step, data):
+def test_one_set_below_standard_never_moves_up(move, step, data):
 
     progression_reps = ladder[move][step].split(" ")
 
     max_rep = int(progression_reps[0]) - 1
 
     failing_rep = data.draw(st.integers(min_value=1, max_value=max_rep))
+    failing_rep_index = data.draw(st.integers(min_value=0, max_value=len(progression_reps)-1))
 
-    progression_reps[-1] = str(failing_rep)
+    progression_reps[failing_rep_index] = str(failing_rep)
 
     reps_list = " ".join(progression_reps)
 
